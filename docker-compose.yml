@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: seo-qa-backend
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/tests:/app/tests
+    ports:
+      - "8000:8000"
+    networks:
+      - seo-qa
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: seo-qa-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    networks:
+      - seo-qa
+    restart: unless-stopped
+
+networks:
+  seo-qa:
+    driver: bridge
