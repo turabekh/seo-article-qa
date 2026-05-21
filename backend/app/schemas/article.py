@@ -55,3 +55,18 @@ class ExtractResponse(BaseModel):
     client_domain: str
     article: ArticleOut
     checks: list[CheckResultOut]
+
+class PublishRequest(BaseModel):
+    platform: str = Field(..., pattern="^(wordpress|shopify)$")
+    article_title: str = Field(..., min_length=1)
+    meta_title: str = Field(..., min_length=1)
+    meta_description: str = Field(..., min_length=1)
+    body_html: str = Field(..., min_length=1)
+
+
+class PublishResponse(BaseModel):
+    ok: bool
+    platform: str
+    post_id: int
+    status: str
+    payload: dict
